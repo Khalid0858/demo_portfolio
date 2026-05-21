@@ -1,0 +1,250 @@
+@import url('https://fonts.googleapis.com/css2?family=Syne:wght@400;500;600;700;800&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=JetBrains+Mono:wght@400;500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ─── Design Tokens ──────────────────────────────────────────────── */
+@layer base {
+  :root {
+    --background:        0 0% 98%;
+    --foreground:        224 20% 8%;
+    --card:              0 0% 100%;
+    --card-foreground:   224 20% 8%;
+    --primary:           245 82% 60%;
+    --primary-rgb:       99, 102, 241;
+    --secondary:         278 80% 58%;
+    --secondary-rgb:     167, 80, 219;
+    --accent:            162 72% 40%;
+    --muted:             220 16% 93%;
+    --muted-foreground:  220 10% 52%;
+    --border:            220 14% 88%;
+  }
+
+  .dark {
+    --background:        224 28% 6%;
+    --foreground:        220 18% 94%;
+    --card:              224 24% 9%;
+    --card-foreground:   220 18% 94%;
+    --primary:           245 80% 66%;
+    --primary-rgb:       130, 138, 250;
+    --secondary:         278 76% 66%;
+    --secondary-rgb:     182, 110, 240;
+    --accent:            162 66% 44%;
+    --muted:             224 20% 14%;
+    --muted-foreground:  220 10% 58%;
+    --border:            224 18% 17%;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 72px;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: 'DM Sans', sans-serif;
+    font-size: 16px;
+    line-height: 1.6;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+    overflow-x: hidden;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Syne', sans-serif;
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.02em;
+  }
+
+  code, pre, kbd { font-family: 'JetBrains Mono', monospace; }
+
+  ::selection {
+    background-color: rgba(var(--primary-rgb), 0.22);
+    color: hsl(var(--foreground));
+  }
+
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: hsl(var(--background)); }
+  ::-webkit-scrollbar-thumb {
+    background: hsl(var(--primary) / 0.45);
+    border-radius: 999px;
+  }
+  ::-webkit-scrollbar-thumb:hover { background: hsl(var(--primary) / 0.7); }
+}
+
+/* ─── Utility layer ─────────────────────────────────────────────── */
+@layer utilities {
+  /* Layout */
+  .section-padding  { @apply py-20 md:py-28 px-5 md:px-10 lg:px-16; }
+  .container-max    { @apply max-w-7xl mx-auto w-full; }
+
+  /* Typography */
+  .gradient-text {
+    background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  /* Surfaces */
+  .glass {
+    backdrop-filter: blur(20px) saturate(1.6);
+    -webkit-backdrop-filter: blur(20px) saturate(1.6);
+    background-color: hsl(var(--card) / 0.72);
+    border: 1px solid hsl(var(--border) / 0.55);
+  }
+
+  .card-surface {
+    background-color: hsl(var(--card));
+    border: 1px solid hsl(var(--border));
+    border-radius: 1rem;
+  }
+
+  /* Glow effects */
+  .glow-primary { box-shadow: 0 0 40px rgba(var(--primary-rgb), 0.18); }
+  .glow-sm      { box-shadow: 0 0 18px rgba(var(--primary-rgb), 0.12); }
+
+  /* Tag / pill */
+  .tag {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+    background: hsl(var(--muted));
+    color: hsl(var(--muted-foreground));
+  }
+
+  .tag-primary {
+    @apply inline-flex items-center px-3 py-1 rounded-full text-xs font-medium;
+    background: hsl(var(--primary) / 0.1);
+    color: hsl(var(--primary));
+    border: 1px solid hsl(var(--primary) / 0.2);
+  }
+
+  /* Section label */
+  .section-label {
+    @apply text-xs font-semibold uppercase tracking-[0.18em];
+    color: hsl(var(--primary));
+  }
+}
+
+/* ─── Animated background orbs ─────────────────────────────────── */
+.orb {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  pointer-events: none;
+  will-change: transform;
+}
+.orb-1 {
+  background: radial-gradient(circle, hsl(var(--primary) / 0.28) 0%, transparent 70%);
+  animation: floatOrb 10s ease-in-out infinite;
+}
+.orb-2 {
+  background: radial-gradient(circle, hsl(var(--secondary) / 0.22) 0%, transparent 70%);
+  animation: floatOrb 13s ease-in-out infinite reverse;
+}
+.orb-3 {
+  background: radial-gradient(circle, hsl(var(--accent) / 0.18) 0%, transparent 70%);
+  animation: floatOrb 9s ease-in-out infinite 3s;
+}
+
+@keyframes floatOrb {
+  0%, 100% { transform: translate(0, 0) scale(1); }
+  33%       { transform: translate(20px, -30px) scale(1.06); }
+  66%       { transform: translate(-18px, 18px) scale(0.94); }
+}
+
+/* ─── Grid dot texture ──────────────────────────────────────────── */
+.dot-grid {
+  background-image: radial-gradient(hsl(var(--foreground) / 0.06) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+
+/* ─── Loading skeleton ──────────────────────────────────────────── */
+.skeleton {
+  background: hsl(var(--muted));
+  border-radius: 0.75rem;
+  position: relative;
+  overflow: hidden;
+}
+.skeleton::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsl(var(--card) / 0.6) 50%,
+    transparent 100%
+  );
+  animation: shimmer 1.6s infinite;
+  transform: translateX(-100%);
+}
+@keyframes shimmer {
+  100% { transform: translateX(100%); }
+}
+
+/* ─── Focus ring ────────────────────────────────────────────────── */
+.focus-ring:focus-visible {
+  outline: 2px solid hsl(var(--primary));
+  outline-offset: 3px;
+}
+
+/* ─── Gradient button ───────────────────────────────────────────── */
+.btn-gradient {
+  background: linear-gradient(135deg, hsl(var(--primary)) 0%, hsl(var(--secondary)) 100%);
+  color: #fff;
+  font-weight: 600;
+  border-radius: 0.75rem;
+  transition: opacity 0.2s, transform 0.18s;
+  box-shadow: 0 4px 24px rgba(var(--primary-rgb), 0.28);
+}
+.btn-gradient:hover:not(:disabled) {
+  opacity: 0.9;
+  transform: translateY(-1px);
+  box-shadow: 0 6px 32px rgba(var(--primary-rgb), 0.36);
+}
+.btn-gradient:active:not(:disabled) { transform: translateY(0); }
+.btn-gradient:disabled { opacity: 0.55; cursor: not-allowed; }
+
+/* ─── Ghost button ──────────────────────────────────────────────── */
+.btn-ghost {
+  background: hsl(var(--card));
+  color: hsl(var(--foreground));
+  font-weight: 600;
+  border-radius: 0.75rem;
+  border: 1px solid hsl(var(--border));
+  transition: background 0.2s, transform 0.18s, border-color 0.2s;
+}
+.btn-ghost:hover {
+  background: hsl(var(--muted));
+  border-color: hsl(var(--primary) / 0.4);
+  transform: translateY(-1px);
+}
+
+/* ─── Timeline connector ────────────────────────────────────────── */
+.timeline-track {
+  background: linear-gradient(
+    to bottom,
+    transparent,
+    hsl(var(--primary) / 0.5) 20%,
+    hsl(var(--primary) / 0.5) 80%,
+    transparent
+  );
+}
+
+/* ─── Noise overlay (optional texture) ─────────────────────────── */
+.noise::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  opacity: 0.03;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.75' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 0;
+}
